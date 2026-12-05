@@ -9,6 +9,7 @@ from .слой import ПустойМазок
 from .чистый import чистый_холст, класс_холста
 from .мягкая import отдача_вдоль
 from .краска import проверить_разбавитель
+from .течение import проверить_текучесть
 from .инструмент import _Краски, Загрузка
 from .палитра import цвет_из_строки
 from .подсказки_вывод import вывод as _вывод_подсказок
@@ -309,6 +310,12 @@ def _повторить(строки, ширина, высота, грунт, м
                 разбавитель = проверить_разбавитель(разбавитель, кисть.нагрузка if з.get('load') is None else з['load'])
             except ValueError as e:
                 raise ValueError(f'журнал, строка {номер}: {e}') from None
+        текучесть = з.get('fluid')          # блок 13, Г-1: краска «из банки» — предел текучести ниже, оседает и растекается, 0–1
+        if текучесть is not None:
+            try:
+                текучесть = проверить_текучесть(текучесть, кисть.нагрузка if з.get('load') is None else з['load'])
+            except ValueError as e:
+                raise ValueError(f'журнал, строка {номер}: {e}') from None
         отдача = з.get('load_along')        # К5: мягкая кисть по ходу отдаёт плёнку тоньше
         if отдача is not None:
             try:
@@ -322,7 +329,7 @@ def _повторить(строки, ширина, высота, грунт, м
                    раскладка=з.get('layout', 'полосы'), нагрузка=з.get('load'), мешать_ниже=bool(з.get('mix_below', False)),
                         касание=з.get('touch'), полосы=полосы, по_гребням=float(гребни) if гребни else None,
                         ровно=float(ровно) if ровно else None, запас=None if запас is None else float(запас), нагрузка_вдоль=отдача, волокна=float(волокна) if волокна else None,
-                   нажим_руки=bool(з['hand']) if 'hand' in з else з.get('pressure_along') is not None, разбавитель=разбавитель)
+                   нажим_руки=bool(з['hand']) if 'hand' in з else з.get('pressure_along') is not None, разбавитель=разбавитель, текучесть=текучесть or None)
         if not ящик:                                             # Е-1: холст повтора считает на стольких ядрах, сколько дано повтору
             я = х.__dict__.get('_ядра')
             if я is not None and я.ядра != ядра:

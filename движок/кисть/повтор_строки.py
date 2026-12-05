@@ -23,7 +23,7 @@ from .ресурсы import ПРЕСЕТЫ as _ПРЕСЕТЫ
 ПОЛЯ_МАЗКА = {'lines', 'layer', 'size', 'color', 'colors', 'ctrl', 'points', 'core', 'opacity', 'layout', 'load', 'wipe', 'end',
               'mix_below', 'level', 'ridges', 'reserve', 'touch', 'seed', 'preset', 'paint', 'pressure', 'dry', 'set',
               'pressure_along', 'tool', 'fibers', 'load_along', 'entry', 'angle', 'rotation_along', 'tilt_along',
-              'azimuth_along', 'brush_tone', 'stripe', 'stripe_len', 'brush', 'hand', 'path_seed', 'path_rng', 'medium',
+              'azimuth_along', 'brush_tone', 'stripe', 'stripe_len', 'brush', 'hand', 'path_seed', 'path_rng', 'medium', 'fluid',
               'swatch', 'depth', 'arm_from', 'arm_part', 'arm_fill'} | ПОЛЯ_НАМЕРЕНИЯ      # 'arm_from', 'arm_part' — Рм-1: намерение хода, который провела рука; 'arm_fill' — Рм-4: ход дорисовки руки; повтор их не читает
 
 
